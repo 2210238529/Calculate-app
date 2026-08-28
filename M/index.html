@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر الحساب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><span id="brandText">دفتر الحساب</span></div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="lang-switch" id="langSwitch">
+        <button data-lang="ar">AR</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="tr">TR</button>
+      </div>
+      <button class="btn secondary small hidden" id="logoutBtn"></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== شاشة الدخول ===== -->
+    <section id="loginView" class="auth-wrap">
+      <div class="card">
+        <h1 id="loginTitle">تسجيل الدخول</h1>
+        <p class="tagline" id="loginTagline"></p>
+        <label id="lblEmail1"></label>
+        <input type="email" id="loginEmail">
+        <label id="lblPass1"></label>
+        <input type="password" id="loginPassword">
+        <button class="btn" id="loginBtn"></button>
+        <div class="error-msg hidden" id="loginError"></div>
+        <div class="switch-line"><span id="noAccountTxt"></span> <a id="goSignupLink"></a></div>
+      </div>
+    </section>
+
+    <!-- ===== شاشة إنشاء حساب ===== -->
+    <section id="signupView" class="auth-wrap hidden">
+      <div class="card">
+        <h1 id="signupTitle"></h1>
+        <p class="tagline" id="signupTagline"></p>
+        <label id="lblShop"></label>
+        <input type="text" id="signupShop">
+        <label id="lblEmail2"></label>
+        <input type="email" id="signupEmail">
+        <label id="lblPass2"></label>
+        <input type="password" id="signupPassword">
+        <button class="btn" id="signupBtn"></button>
+        <div class="error-msg hidden" id="signupError"></div>
+        <div class="switch-line"><span id="haveAccountTxt"></span> <a id="goLoginLink"></a></div>
+      </div>
+    </section>
+
+    <!-- ===== شاشة الزبائن ===== -->
+    <section id="customersView" class="hidden">
+      <div class="toolbar">
+        <input type="text" id="searchInput">
+      </div>
+      <div id="customersList"></div>
+      <div id="emptyCustomers" class="empty-state hidden"></div>
+    </section>
+
+    <!-- ===== شاشة سجل زبون ===== -->
+    <section id="ledgerView" class="hidden">
+      <div class="ledger-header">
+        <button class="back-btn" id="backBtn">‹ <span id="backTxt"></span></button>
+        <button class="btn danger small" id="deleteCustomerBtn"></button>
+      </div>
+      <h2 class="ledger-customer-name" id="ledgerCustomerName"></h2>
+
+      <div class="balance-hero" id="balanceHero">
+        <div class="label" id="balanceLabel"></div>
+        <div class="amount" id="balanceAmount">0</div>
+      </div>
+
+      <div class="ledger-actions">
+        <button class="btn danger" id="openAddWork"></button>
+        <button class="btn secondary" id="openAddPayment" style="border-color:var(--forest); color:var(--forest);"></button>
+      </div>
+
+      <div class="card" style="padding:8px 16px;">
+        <div id="entriesList"></div>
+        <div id="emptyEntries" class="empty-state hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="fab-add hidden" id="fabAddCustomer">+</button>
+</div>
+
+<!-- ===== مودال إضافة زبون ===== -->
+<div class="modal-overlay hidden" id="addCustomerModal">
+  <div class="modal">
+    <h3 id="addCustomerTitle"></h3>
+    <label id="lblCustName"></label>
+    <input type="text" id="newCustName">
+    <label id="lblCustPhone"></label>
+    <input type="tel" id="newCustPhone">
+    <div class="error-msg hidden" id="addCustError"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" id="cancelAddCustomer"></button>
+      <button class="btn" id="confirmAddCustomer"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال إضافة حركة ===== -->
+<div class="modal-overlay hidden" id="addEntryModal">
+  <div class="modal">
+    <h3 id="addEntryTitle"></h3>
+    <div class="type-toggle">
+      <button type="button" class="work" id="typeWorkBtn"></button>
+      <button type="button" class="payment" id="typePaymentBtn"></button>
+    </div>
+    <label id="lblAmount"></label>
+    <input type="number" id="entryAmount" min="0" step="0.01" inputmode="decimal">
+    <label id="lblNote"></label>
+    <textarea id="entryNote" rows="2"></textarea>
+    <div class="error-msg hidden" id="addEntryError"></div>
+    <div class="modal-actions">
+      <button class="btn secondary" id="cancelAddEntry"></button>
+      <button class="btn" id="confirmAddEntry"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="translations.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
